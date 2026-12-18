@@ -12,10 +12,18 @@ import aiRoutes from './routes/aiRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json({ limit: '2mb' }));
+
+let dbPromise;
+app.use(async (req, res, next) => {
+  try { dbPromise ??= connectDB(); await dbPromise; next(); }
+  catch (e) { dbPromise = null; next(e); }
+});
+
 if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
 
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 200 }));
@@ -33,5 +41,7 @@ app.use(notFound);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-await connectDB();
-app.listen(PORT, () => console.log(`API running on port ${PORT}`));
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`API running on port ${PORT}`));
+}
+export default app;
