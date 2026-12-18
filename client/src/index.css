@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 248 250 252; --container: 255 255 255; --high: 241 245 249;
+  --on: 15 23 42; --muted: 71 85 105; --outline: 226 232 240;
+  --primary: 73 75 214; --on-primary: 255 255 255;
+  --primary-container: 225 224 255; --on-primary-container: 7 0 108;
+}
+.dark {
+  --surface: 11 15 23; --container: 17 24 39; --high: 26 34 52;
+  --on: 243 244 246; --muted: 156 163 175; --outline: 31 41 55;
+  --primary: 73 75 214; --on-primary: 255 255 255;
+  --primary-container: 41 42 96; --on-primary-container: 225 224 255;
+}
+
+@layer base {
+  body { @apply bg-surface text-on font-sans text-body-md antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-indigo; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-label-lg transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-primary text-on-primary hover:brightness-110; }
+  .btn-ghost { @apply btn bg-surface-container text-on border border-outline hover:bg-surface-high; }
+  .btn-icon { @apply inline-flex items-center justify-center w-8 h-8 rounded-lg border border-outline bg-surface text-muted hover:text-on hover:bg-surface-high transition-colors duration-150; }
+  .input { @apply w-full rounded-lg bg-surface-container border border-outline px-3 py-2 text-body-md text-on placeholder:text-muted focus:border-indigo; }
+  .card { @apply rounded-xl bg-surface-container border border-outline; }
+  .panel-card { @apply rounded-lg border border-outline bg-surface; }
+  .chip { @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-label-sm; }
+}
+
+/* Yjs remote cursors (colors are injected per collaborator at runtime) */
+.yRemoteSelection { opacity: 1; }
+.yRemoteSelectionHead { position: absolute; height: 100%; box-sizing: border-box; border-left: 2px solid; }
+.yRemoteSelectionHead::after {
+  position: absolute; top: -18px; left: -2px; padding: 0 5px; border-radius: 4px;
+  font: 500 11px/16px Inter, sans-serif; color: #fff; white-space: nowrap;
+}
+
+.react-flow__node-custom { cursor: grab; }
